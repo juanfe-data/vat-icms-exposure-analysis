@@ -69,21 +69,22 @@ All monetary logic sits in governed views — a single source of truth consumed 
 by SQL analysis and the dashboard, mirroring the architecture of a real tax engine.
 
 ---
-
 ## Repository Structure
 
+```
 ├── sql/
-│ ├── 01_data_quality_assessment.sql # Profiling, integrity, field & temporal checks
-│ ├── 02_create_views.sql # Certified reporting layer (tax logic)
-│ ├── 03_validation.sql # Control totals (base reconciliation, rate corridor)
-│ └── 04_core_analysis.sql # Liability, seasonality, concentration, risk
+│   ├── 01_data_quality_assessment.sql   # Profiling, integrity, field & temporal checks
+│   ├── 02_create_views.sql              # Certified reporting layer (tax logic)
+│   ├── 03_validation.sql                # Control totals (base reconciliation, rate corridor)
+│   └── 04_core_analysis.sql             # Liability, seasonality, concentration, risk
 ├── dashboard/
-│ ├── project_01_vat_exposure.pbix # Power BI file
-│ └── dashboard_screenshot.png
+│   ├── project_01_vat_exposure.pbix     # Power BI file
+│   └── dashboard_screenshot.png
 └── docs/
-├── executive_summary.md # Full executive report
-├── data_quality_findings.md # DQ assessment log
-└── findings_log.md # Core analysis findings
+    ├── executive_summary.md             # Full executive report
+    ├── data_quality_findings.md         # DQ assessment log
+    └── findings_log.md                  # Core analysis findings
+```
 
 ---
 
