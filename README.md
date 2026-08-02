@@ -1,5 +1,7 @@
-# vat-icms-exposure-analysis
-Estimated ICMS/VAT exposure analysis of a Brazilian marketplace — SQL (BigQuery) + Power BI
+# VAT/ICMS Exposure Analysis — Brazilian Marketplace
+
+Estimated indirect tax (ICMS/VAT) exposure and operational tax-risk analysis of a
+Brazilian e-commerce marketplace, built end-to-end in **BigQuery (SQL)** and **Power BI**.
 
 > Simplified tax-engine implementation: place-of-supply classification, rate mapping,
 > liability estimation by jurisdiction and period, and quantified tax-risk disclosures.
@@ -8,7 +10,7 @@ Estimated ICMS/VAT exposure analysis of a Brazilian marketplace — SQL (BigQuer
 
 ## 📊 Dashboard
 
-![Dashboard](dashboard/dashboard_screenshot.png)
+![Dashboard](project_01_vat_exposure.pdf)
 
 ---
 
@@ -69,3 +71,33 @@ by SQL analysis and the dashboard, mirroring the architecture of a real tax engi
 ---
 
 ## Repository Structure
+
+├── sql/
+│ ├── 01_data_quality_assessment.sql # Profiling, integrity, field & temporal checks
+│ ├── 02_create_views.sql # Certified reporting layer (tax logic)
+│ ├── 03_validation.sql # Control totals (base reconciliation, rate corridor)
+│ └── 04_core_analysis.sql # Liability, seasonality, concentration, risk
+├── dashboard/
+│ ├── project_01_vat_exposure.pbix # Power BI file
+│ └── dashboard_screenshot.png
+└── docs/
+├── executive_summary.md # Full executive report
+├── data_quality_findings.md # DQ assessment log
+└── findings_log.md # Core analysis findings
+
+---
+
+## Limitations & Next Steps
+
+**Limitations.** Simplified rate model (flat 18%/12%) vs Brazil's real per-state,
+per-product matrix; liability attributed fully to destination state (real ICMS splits
+via DIFAL); input VAT out of scope (sales-only dataset); historical data (2016–2018).
+
+**Next steps.** Versioned `tax_rates` reference table (per state/category, with effective
+dates); explicit DIFAL modelling; NCM-code product classification; automated control totals.
+
+---
+
+## Tools
+
+`BigQuery (SQL)` · `Power BI` · `Public dataset: Olist Brazilian E-Commerce`
