@@ -10,7 +10,7 @@ Brazilian e-commerce marketplace, built end-to-end in **BigQuery (SQL)** and **P
 
 ## 📊 Dashboard
 
-![Dashboard](project_01_vat_exposure.pdf)
+![Dashboard](dashboard/dashboard_screenshot.png)
 
 ---
 
